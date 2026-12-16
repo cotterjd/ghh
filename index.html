@@ -1,0 +1,529 @@
+<meta charset="utf-8">
+<title>Good Health Hunting Archive</title>
+<meta name="claude:search" content="A one-page archive of notes from the Good Health Hunting YouTube channel on healing the gut microbiome through food. Covers a daily meal template, a 10-day bootcamp meal plan with smoothie and dinner recipes, a vegetable tally, kefir making, and probiotics. Laid out as a single reading column of recipe cards with a sticky section bar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single reading column with a sticky section bar; bootcamp days as a wrapping card grid. */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --fg: #1d2033;
+  --muted: #5b6078;
+  --line: #dde0ec;
+  --berry: #3f3a9e;
+  --berry-soft: #e8e7f8;
+  --leaf: #2f7a55;
+  --leaf-soft: #e2f1e8;
+  --warn: #9a5b12;
+  --warn-soft: #fbefdc;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12131c; --surface: #1b1d2a; --fg: #e7e8f2; --muted: #a0a4bd; --line: #2e3145;
+    --berry: #a9a4ff; --berry-soft: #2a2850; --leaf: #7fd1a6; --leaf-soft: #1c3329;
+    --warn: #f0b867; --warn-soft: #3a2c17; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12131c; --surface: #1b1d2a; --fg: #e7e8f2; --muted: #a0a4bd; --line: #2e3145;
+  --berry: #a9a4ff; --berry-soft: #2a2850; --leaf: #7fd1a6; --leaf-soft: #1c3329;
+  --warn: #f0b867; --warn-soft: #3a2c17; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--berry); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; border-radius: 4px; }
+ul, ol { margin: 0; padding-left: 1.2em; }
+li + li { margin-top: 2px; }
+
+header.top { padding-block: 48px 32px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--muted); }
+.note {
+  font-size: 0.95rem; padding: 12px 14px; border-radius: 8px;
+  background: var(--warn-soft); color: var(--fg); max-width: 65ch;
+}
+
+nav.sections {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+nav.sections .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+nav.sections a {
+  flex: none; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem;
+  padding: 6px 12px; border-radius: 999px;
+}
+nav.sections a:hover { background: var(--berry-soft); color: var(--berry); }
+
+main { display: grid; gap: 64px; padding-block: 40px 80px; }
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 6px; }
+.section-head p { color: var(--muted); }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0;
+}
+.card h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; background: var(--berry-soft); color: var(--berry);
+}
+.tag.leaf { background: var(--leaf-soft); color: var(--leaf); }
+.qty { font-family: var(--mono); font-size: 0.85em; color: var(--muted); }
+.sub { font-size: 0.95rem; color: var(--muted); }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.keys { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.key { background: var(--berry-soft); border-radius: 10px; padding: 16px 18px; display: grid; gap: 4px; }
+.key b { font-family: var(--display); font-size: 1.2rem; color: var(--berry); font-weight: 700; }
+
+blockquote {
+  margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--leaf);
+  font-style: italic; max-width: 65ch;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.95rem; }
+
+.research { margin: 0; }
+.research dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.research dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.research dd { margin: 0; max-width: 65ch; }
+@media (max-width: 480px) { .research dl { grid-template-columns: 1fr; } .research dt { padding-top: 6px; } }
+
+.days { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.day h3 .num { font-family: var(--mono); color: var(--berry); }
+.meal { display: grid; gap: 4px; }
+.meal + .meal { border-top: 1px dashed var(--line); padding-top: 10px; }
+
+.bars { display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.bar { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 2.5ch; gap: 12px; align-items: center; font-size: 0.95rem; }
+.bar .track { height: 10px; background: var(--berry-soft); border-radius: 999px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--berry); border-radius: 999px; }
+.bar .n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+
+.links { display: grid; gap: 8px; }
+.links li { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.links ul { padding: 0; }
+.links .id { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: 0.9rem; }
+</style>
+
+<header class="top wrap">
+  <span class="eyebrow">Gut microbiome &amp; IBD healing</span>
+  <h1>Good Health Hunting Archive</h1>
+  <p class="lede">The Good Health Hunting YouTube channel shared a food-first approach to healing the gut microbiome and IBD. Its videos have since gone private. This site preserves as much of that information as could be recovered: the daily template, the <a href="#bootcamp">bootcamp meal plan</a>, kefir making, and the research it cited.</p>
+  <p class="note">Most of this content comes from notes taken while watching the videos, so some details are paraphrased or incomplete. If you have more material from the channel, <a href="mailto:jrdn.cttr@gmail.com?subject=Additional%20Good%20Health%20Hunting%20information">it belongs here too</a>. Nothing on this site is medical advice.</p>
+</header>
+
+<nav class="sections" aria-label="Sections">
+  <div class="wrap">
+    <a href="#approach">Approach</a>
+    <a href="#template">Daily template</a>
+    <a href="#bootcamp">Bootcamp</a>
+    <a href="#vegetables">Vegetables</a>
+    <a href="#kefir">Kefir</a>
+    <a href="#supplements">Probiotics</a>
+    <a href="#videos">Videos</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="approach">
+    <div class="section-head">
+      <span class="label">The approach</span>
+      <h2>How he structures it</h2>
+    </div>
+    <h3>Three keys to healing</h3>
+    <div class="keys">
+      <div class="key"><b>Reverse osmosis water</b><span class="sub">RO water, also used as a smoothie base</span></div>
+      <div class="key"><b>Blueberries</b><span class="sub">About 2 cups a day, for their polyphenols and fiber</span></div>
+      <div class="key"><b>Fermented foods</b><span class="sub">Kefir, raw milk, fermented vegetables</span></div>
+    </div>
+    <figure class="card research" id="approach-research">
+      <span class="label">Research shown in the video · why blueberries</span>
+      <h3>Blueberries counteract intestinal diseases</h3>
+      <dl>
+        <dt>Date</dt><dd>February 9, 2010</dd>
+        <dt>Source</dt><dd>Expertanswer</dd>
+        <dt>Summary</dt><dd>It is already known that blueberries are rich in antioxidants and vitamins. New research shows that blueberry fiber is important and can alleviate and protect against intestinal inflammations, such as ulcerative colitis. The protective effect is even better if the blueberries are eaten together with probiotics.</dd>
+      </dl>
+    </figure>
+    <p class="sub"><b>Exercise:</b> training, not endurance or intense exercise.</p>
+    <p class="sub"><b>Discipline ratio:</b> he prefers a structured gut-microbiome diet at least 5 days a week. In another video he recommends eating disciplined 80% of the time and letting loose 20%. <a href="https://www.youtube.com/watch?v=HMxBr6ys4tg&amp;t=528s" target="_blank" rel="noopener">Source video (at 8:48)</a></p>
+  </section>
+
+  <section id="template">
+    <div class="section-head">
+      <span class="label">Everyday pattern</span>
+      <h2>Daily template</h2>
+      <p>A smoothie and a meal. Swap ingredients within each slot.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Smoothie <span class="tag">Meal 1</span></h3>
+        <ul>
+          <li>Bananas</li>
+          <li>Blueberries</li>
+          <li>Avocado</li>
+          <li>Cocoa powder</li>
+          <li>Raw milk or kefir</li>
+          <li>One more fruit <span class="qty">(optional)</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Meal <span class="tag">Meal 2</span></h3>
+        <ul>
+          <li>Meat cooked with coconut oil and Himalayan sea salt</li>
+          <li>2–5 vegetables <span class="qty">(cooked in coconut oil and water in the pan or steam)</span></li>
+          <li>Raw milk or kefir <span class="qty">12–24 oz</span></li>
+          <li>Fermented vegetables</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="bootcamp">
+    <div class="section-head">
+      <span class="label">Day-by-day plan</span>
+      <h2>Bootcamp</h2>
+      <p>The first 7 episodes are meant to jumpstart healing of the gut microbiome. Follow them until most IBD symptoms are reduced.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Why it matters</h3>
+        <p>Episodes 1–7 show how he ate for a year. It took him a year and a half to heal, but he says that if he had followed this protocol he would have healed in 6 months or less.</p>
+      </div>
+      <div class="card">
+        <h3>Stocking up</h3>
+        <p>Buy 40 lb boxes of bananas and let them ripen until they have black spots, then bag and freeze them. Buy 5 lb bags of frozen blueberries.</p>
+        <p class="sub">Potato sizing: 3–4 small potatoes equal 1 large potato.</p>
+      </div>
+      <div class="card">
+        <h3>Make it your own</h3>
+        <blockquote>“These aren't the only foods you can eat. These are just examples of the foods I would eat if I could go back and start my healing process over. But feel free to make your own variations of these recipes if you don't want to follow a cookie-cutter blueprint.”</blockquote>
+        <span class="sub">From Day 5</span>
+      </div>
+    </div>
+    <a class="sub" href="https://youtube.com/playlist?list=PLFg7hdmOnjfXH8GD-6TlfQTbIZRux7ldL" target="_blank" rel="noopener">Full bootcamp playlist</a>
+
+    <div class="days">
+
+      <article class="card day" id="day-1">
+        <h3><span class="num">Day 1</span></h3>
+        <div class="meal"><span class="label">Smoothie</span>
+          <p>Raw milk, blueberries, bananas</p></div>
+        <div class="meal"><span class="label">Dinner · all steamed</span>
+          <ul>
+            <li>Zucchini <span class="qty">1</span></li>
+            <li>Carrots <span class="qty">2</span></li>
+            <li>Celery <span class="qty">4</span></li>
+            <li>Yellow squash <span class="qty">1</span></li>
+            <li>Potatoes <span class="qty">2</span></li>
+          </ul>
+          <p class="sub">With raw milk or fermented vegetables for your probiotic.</p></div>
+        <a class="sub" href="https://youtu.be/F3g4PwTBXvg" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-2">
+        <h3><span class="num">Day 2</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <ul><li>Papaya <span class="qty">½</span></li><li>Blueberries <span class="qty">1 cup</span></li><li>Bananas <span class="qty">2+</span></li><li>Raw milk</li></ul></div>
+        <div class="meal"><span class="label">Smoothie 2 · his favorite</span>
+          <ul><li>Blueberries <span class="qty">1 cup</span></li><li>Apples, peeled <span class="qty">2</span></li><li>Celery <span class="qty">3</span></li><li>Raw milk</li></ul></div>
+        <div class="meal"><span class="label">Dinner · stir-fried in coconut oil</span>
+          <ul>
+            <li>Broccoli <span class="qty">~1½ cups</span></li>
+            <li>Yellow squash <span class="qty">1</span></li>
+            <li>Zucchini <span class="qty">1</span></li>
+            <li>Baby carrots <span class="qty">~1 cup</span></li>
+            <li>Potatoes <span class="qty">2 large</span></li>
+            <li>Yellow bell pepper <span class="qty">1</span></li>
+            <li>Celery <span class="qty">3</span></li>
+            <li>Coconut oil <span class="qty">1 tbsp</span></li>
+            <li>Side of fermented vegetables <span class="qty">1–2 cups</span></li>
+          </ul>
+          <p class="sub">Tip: heat the potatoes and carrots in a bowl of water in the microwave before frying.</p></div>
+        <a class="sub" href="https://youtu.be/_idNDDNdGF8" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-3">
+        <h3><span class="num">Day 3</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <ul><li>Mangos <span class="qty">2</span></li><li>Frozen cherries</li><li>Raw milk <span class="sub">(or RO water)</span></li></ul></div>
+        <div class="meal"><span class="label">Smoothie 2</span>
+          <ul><li>Blueberries</li><li>Frozen peaches</li><li>Raw milk <span class="sub">(or RO water)</span></li></ul></div>
+        <div class="meal"><span class="label">Dinner</span>
+          <ul>
+            <li>Steamed broccoli</li>
+            <li>Boiled potatoes <span class="qty">2 large</span></li>
+            <li>Avocado <span class="qty">1</span>, mashed into the baked potatoes</li>
+            <li>Fermented vegetables</li>
+          </ul></div>
+        <a class="sub" href="https://youtu.be/0nmjUMufZlc" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-4">
+        <h3><span class="num">Day 4</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <p>Seedless watermelon with water</p></div>
+        <div class="meal"><span class="label">Smoothie 2</span>
+          <ul><li>Celery <span class="qty">2 sticks</span></li><li>Avocado <span class="qty">1</span></li><li>Green apple, peeled</li><li>Pear, peeled</li></ul></div>
+        <div class="meal"><span class="label">Dinner</span>
+          <ul>
+            <li>Sweet potatoes <span class="qty">2</span></li>
+            <li>Frozen broccoli and cauliflower</li>
+            <li>Yellow squash <span class="qty">1</span> &amp; zucchini <span class="qty">1</span></li>
+            <li>Baby carrots <span class="qty">7</span></li>
+            <li>Red bell pepper <span class="qty">1</span></li>
+            <li>Onion <span class="qty">1</span></li>
+            <li>Frozen green beans</li>
+          </ul></div>
+        <a class="sub" href="https://youtu.be/I3DGRmSTxXk" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-5">
+        <h3><span class="num">Day 5</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <ul><li>Ripe bananas <span class="qty">2</span></li><li>Orange <span class="qty">1</span></li><li>Frozen mangos</li><li>Raw milk</li></ul></div>
+        <div class="meal"><span class="label">Smoothie 2</span>
+          <ul><li>Ripe bananas <span class="qty">2</span></li><li>Blueberries</li><li>Cherries</li><li>Raw unpasteurized kefir</li></ul></div>
+        <div class="meal"><span class="label">Dinner</span>
+          <ul>
+            <li>Potatoes <span class="qty">2</span>, mashed with raw milk and cheese</li>
+            <li>Steamed green beans</li>
+            <li>Steamed baby carrots <span class="qty">12</span></li>
+            <li>Side of fermented vegetables</li>
+          </ul></div>
+        <a class="sub" href="https://youtu.be/edI4OlJzQG0" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-6">
+        <h3><span class="num">Day 6</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <ul><li>Celery <span class="qty">3</span></li><li>Kiwi <span class="qty">1</span></li><li>Frozen papaya</li><li>Frozen cherries <span class="qty">1 cup</span></li><li>Raw milk, kefir, or RO water</li></ul></div>
+        <div class="meal"><span class="label">Smoothie 2 · his favorite</span>
+          <ul><li>Grapes</li><li>Bananas</li><li>Blueberries</li><li>Raw milk, kefir, or RO water</li></ul></div>
+        <div class="meal"><span class="label">Dinner</span>
+          <ul>
+            <li>Carrots <span class="qty">1</span></li>
+            <li>Yellow squash</li>
+            <li>Zucchini</li>
+            <li>Red bell pepper</li>
+            <li>Little potatoes <span class="qty">a double handful</span></li>
+          </ul></div>
+      </article>
+
+      <article class="card day" id="day-7">
+        <h3><span class="num">Day 7</span></h3>
+        <div class="meal"><span class="label">Smoothie 1</span>
+          <ul><li>Clementines <span class="qty">5</span></li><li>Apple <span class="qty">1</span></li><li>Cherries</li><li>Raw milk or kefir</li></ul></div>
+        <div class="meal"><span class="label">Smoothie 2</span>
+          <ul><li>Celery <span class="qty">2</span></li><li>Bananas</li><li>Frozen blueberries</li><li>Kiwi <span class="qty">1</span></li><li>Raw milk or kefir</li></ul></div>
+        <div class="meal"><span class="label">Dinner</span>
+          <ul>
+            <li>Potatoes <span class="qty">3 yellow + 1 sweet</span></li>
+            <li>Celery <span class="qty">2</span></li>
+            <li>Squash <span class="qty">1</span></li>
+            <li>Zucchini <span class="qty">1</span></li>
+            <li>Baby carrots <span class="qty">17</span></li>
+            <li>Coconut oil</li>
+            <li>Turmeric</li>
+            <li>Raw milk or kefir</li>
+          </ul></div>
+      </article>
+
+      <article class="card day" id="day-8">
+        <h3><span class="num">Day 8</span> <span class="tag">After the jumpstart</span></h3>
+        <div class="meal"><span class="label">Smoothie · his favorite</span>
+          <ul><li>Ripe bananas <span class="qty">5</span></li><li>Blueberries <span class="qty">3 cups</span></li><li>Avocado</li><li>Cocoa powder <span class="qty">2 scoops</span></li></ul></div>
+        <div class="meal"><span class="label">Meal 2</span>
+          <ul>
+            <li>Salmon, with olive oil and Himalayan salt</li>
+            <li>Broccoli</li>
+            <li>Onion <span class="qty">1</span></li>
+            <li>Yellow squash <span class="qty">1</span></li>
+            <li>Garlic</li>
+            <li>Coconut oil, olive oil, pink Himalayan salt</li>
+            <li>Raw milk or kefir</li>
+            <li>Fermented pickles</li>
+          </ul></div>
+        <a class="sub" href="https://youtu.be/kIMPAW2kJu8" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-9">
+        <h3><span class="num">Day 9</span></h3>
+        <div class="meal"><span class="label">Smoothie</span>
+          <ul><li>Bananas <span class="qty">3–4</span></li><li>Blueberries <span class="qty">2 cups</span></li><li>Frozen mangos</li><li>Avocado <span class="qty">1</span></li><li>Cocoa <span class="qty">3 scoops</span></li><li>Raw milk</li></ul></div>
+        <div class="meal"><span class="label">Dinner · one pot</span>
+          <ul>
+            <li>Potatoes <span class="qty">3</span></li>
+            <li>Onion <span class="qty">1</span></li>
+            <li>Garlic</li>
+            <li>Whole chicken</li>
+            <li>Raw milk</li>
+            <li>Fermented vegetables</li>
+          </ul>
+          <p class="sub">Put it all in a pot and boil it. Save the bones, put them back in the broth, add water, and boil again for bone broth.</p></div>
+        <a class="sub" href="https://youtu.be/cjZuRxHU7OA" target="_blank" rel="noopener">Video</a>
+      </article>
+
+      <article class="card day" id="day-10">
+        <h3><span class="num">Day 10</span></h3>
+        <div class="meal"><span class="label">Smoothie</span>
+          <ul><li>Bananas <span class="qty">3–4</span></li><li>Avocado <span class="qty">1</span></li><li>Blueberries <span class="qty">2 cups</span></li><li>Cacao powder <span class="qty">1–2 tbsp</span></li><li>Kefir <span class="qty">12 oz or more</span> <span class="sub">(or raw milk?)</span></li></ul></div>
+        <div class="meal"><span class="label">Lamb</span>
+          <ul>
+            <li>Baked lamb, with coconut oil and Himalayan sea salt <span class="qty">325°F · 30 min</span></li>
+            <li>Turmeric white rice <span class="qty">(stir in 1 heaping spoonful)</span></li>
+            <li>Steamed zucchini <span class="qty">(maybe peeled)</span></li>
+            <li>Avocado <span class="qty">½</span></li>
+            <li>Fermented vegetables, e.g. carrots <span class="qty">½ cup</span></li>
+            <li>Kefir <span class="qty">12–24 oz</span> <span class="sub">(or raw milk?)</span></li>
+          </ul>
+          <p class="sub">Add skinned, steamed potatoes for more prebiotics.</p></div>
+        <div class="meal"><span class="label">Chicken</span>
+          <ul>
+            <li>Baked chicken, in melted coconut oil and pink Himalayan sea salt</li>
+            <li>Steamed white rice</li>
+            <li>Steamed squash <span class="qty">(maybe peeled)</span></li>
+            <li>Kefir <span class="qty">12–24 oz</span></li>
+          </ul></div>
+        <div class="meal"><span class="label">Salmon</span>
+          <ul>
+            <li>Baked salmon, in melted coconut oil and pink Himalayan sea salt <span class="qty">325°F · 12–30 min</span></li>
+            <li>Steamed skinned potatoes</li>
+            <li>Steamed zucchini <span class="qty">(maybe peel potatoes and zucchini)</span></li>
+            <li>Kefir <span class="qty">12–24 oz</span></li>
+          </ul></div>
+        <a class="sub" href="https://youtu.be/DR-g54EFJa0" target="_blank" rel="noopener">Video</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="vegetables">
+    <div class="section-head">
+      <span class="label">Bootcamp tally</span>
+      <h2>Vegetables in the bootcamp</h2>
+      <p>How many bootcamp days each vegetable appears in.</p>
+    </div>
+    <div class="bars" id="veg-bars"></div>
+  </section>
+
+  <section id="kefir">
+    <div class="section-head">
+      <span class="label">Fermentation</span>
+      <h2>Kefir</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Grain ratio</h3>
+        <p>Cultures for Health recommends <span class="qty">1–2 tsp</span> of kefir grains to culture about <span class="qty">4 cups</span> of milk.</p>
+        <p>He uses more grains than that because it makes measuring easier, gives a stronger flavor, and speeds up fermentation.</p>
+      </div>
+      <div class="card">
+        <h3>Fermentation time</h3>
+        <p><span class="qty">48 hours</span> in one video.</p>
+        <p><span class="qty">30–36 hours</span> in a later video.</p>
+        <div class="chips">
+          <a class="sub" href="https://www.youtube.com/watch?v=FU6L8_1fWxM" target="_blank" rel="noopener">48-hour video</a>
+          <a class="sub" href="https://youtu.be/_-I5UdPmx_s" target="_blank" rel="noopener">30–36 hour video</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="supplements">
+    <div class="section-head">
+      <span class="label">Supplements</span>
+      <h2>Probiotics he mentioned</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Floracor-GI <span class="tag">AST Enzymes</span></h3>
+        <p>The one he used on a cruise. He takes it when he travels.</p>
+      </div>
+      <div class="card">
+        <h3>Gutly</h3>
+        <p>Organic liquid probiotic.</p>
+      </div>
+      <div class="card">
+        <h3>Seed</h3>
+        <p>Also mentioned.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="section-head">
+      <span class="label">Sources</span>
+      <h2>Original videos</h2>
+      <p>These videos are private now. The links and video IDs are kept here in case they return or turn up in a web archive.</p>
+    </div>
+    <div class="card links">
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=HMxBr6ys4tg&amp;t=528s" target="_blank" rel="noopener">Structured diet, 5 days a week</a><span class="id">HMxBr6ys4tg</span></li>
+        <li><a href="https://www.youtube.com/watch?v=FU6L8_1fWxM" target="_blank" rel="noopener">Kefir, 48-hour ferment</a><span class="id">FU6L8_1fWxM</span></li>
+        <li><a href="https://youtu.be/_-I5UdPmx_s" target="_blank" rel="noopener">Kefir, 30–36 hour ferment</a><span class="id">_-I5UdPmx_s</span></li>
+        <li><a href="https://youtu.be/EqFoofr0l14" target="_blank" rel="noopener">High fat</a><span class="id">EqFoofr0l14</span></li>
+        <li><a href="https://youtube.com/playlist?list=PLFg7hdmOnjfXH8GD-6TlfQTbIZRux7ldL" target="_blank" rel="noopener">Bootcamp playlist</a><span class="id">PLFg7hdmOnjfXH8GD-6TlfQTbIZRux7ldL</span></li>
+        <li><a href="https://youtu.be/F3g4PwTBXvg" target="_blank" rel="noopener">Bootcamp Day 1</a><span class="id">F3g4PwTBXvg</span></li>
+        <li><a href="https://youtu.be/_idNDDNdGF8" target="_blank" rel="noopener">Bootcamp Day 2</a><span class="id">_idNDDNdGF8</span></li>
+        <li><a href="https://youtu.be/0nmjUMufZlc" target="_blank" rel="noopener">Bootcamp Day 3</a><span class="id">0nmjUMufZlc</span></li>
+        <li><a href="https://youtu.be/I3DGRmSTxXk" target="_blank" rel="noopener">Bootcamp Day 4</a><span class="id">I3DGRmSTxXk</span></li>
+        <li><a href="https://youtu.be/edI4OlJzQG0" target="_blank" rel="noopener">Bootcamp Day 5</a><span class="id">edI4OlJzQG0</span></li>
+        <li><a href="https://youtu.be/kIMPAW2kJu8" target="_blank" rel="noopener">Bootcamp Day 8</a><span class="id">kIMPAW2kJu8</span></li>
+        <li><a href="https://youtu.be/cjZuRxHU7OA" target="_blank" rel="noopener">Bootcamp Day 9</a><span class="id">cjZuRxHU7OA</span></li>
+        <li><a href="https://youtu.be/DR-g54EFJa0" target="_blank" rel="noopener">Bootcamp Day 10</a><span class="id">DR-g54EFJa0</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Information preserved from the Good Health Hunting YouTube channel after its videos went private. Not medical advice.</div>
+</footer>
+
+<script>
+  const veg = [
+    ["Potatoes", 8], ["Yellow squash", 7], ["Zucchini", 6], ["Carrots", 6], ["Celery", 5],
+    ["Avocado", 5], ["Onion", 3], ["Broccoli", 3], ["Garlic", 2], ["Sweet potato", 2],
+    ["Red bell pepper", 2], ["Green beans", 2], ["Broccoli & cauliflower", 1], ["Yellow bell pepper", 1]
+  ];
+  const max = 8;
+  const box = document.getElementById("veg-bars");
+  for (const [name, n] of veg) {
+    const row = document.createElement("div");
+    row.className = "bar";
+    row.innerHTML = `<span></span><div class="track"><div class="fill" style="width:${(n / max) * 100}%"></div></div><span class="n">${n}</span>`;
+    row.firstChild.textContent = name;
+    box.appendChild(row);
+  }
+</script>
